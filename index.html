@@ -3,382 +3,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thomas Tech Connect</title>
-<meta name="description" content="AI for the rest of us — tools, automations, and honest reviews from Thomas Tech Connect.">
+<title>Thomas Tech Connect | AI for the rest of us</title>
+<meta name="description" content="AI for the rest of us. The tools, automations and books from Thomas Tech Connect.">
+<meta property="og:title" content="Thomas Tech Connect">
+<meta property="og:description" content="AI for the rest of us. The tools, automations and books from Thomas Tech Connect.">
+<meta property="og:image" content="https://listingcontentco-tech.github.io/thomastechconnect/ttc-hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #14171C;
-    --surface: #1C212B;
-    --surface-hover: #242A37;
-    --border: #2A303D;
-    --text: #F3F5F7;
-    --text-dim: #98A1B0;
-    --amber: #E8A33D;
-    --teal: #3FC7BE;
+    --blue: #1186D2;
+    --blue-dark: #1F5DA6;
+    --blue-soft: #EAF4FB;
+    --ink: #111418;
+    --body: #3B4552;
+    --muted: #6B7685;
+    --line: #E3E8EE;
+    --bg: #FFFFFF;
+    --bg-alt: #F5F8FB;
+    --radius: 12px;
   }
-
-  *{ box-sizing: border-box; margin:0; padding:0; }
-
-  html{ background: var(--bg); }
-
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; scroll-padding-top:80px; }
   body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 0 0 64px;
+    font-family:'Inter', system-ui, -apple-system, sans-serif;
+    color:var(--body);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
 
-  .page{
-    width: 100%;
-    max-width: 560px;
-    padding: 48px 20px 0;
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(255,255,255,0.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(8px);
   }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:68px; gap:20px; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .brand .mark{ height:38px; width:auto; }
+  .brand .word{ height:26px; width:auto; }
+  .links{ display:flex; align-items:center; gap:28px; }
+  .links a{ text-decoration:none; font-size:14.5px; font-weight:500; color:var(--body); }
+  .links a:hover{ color:var(--blue); }
 
-  .hero{
-    text-align: center;
-    margin-bottom: 44px;
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:600; font-size:15px; text-decoration:none;
+    padding:12px 22px; border-radius:8px;
+    border:1.5px solid transparent;
+    transition:background .15s, border-color .15s, color .15s;
   }
+  .btn-primary, .links a.btn-primary{ background:var(--blue); color:#fff; }
+  .btn-primary:hover, .links a.btn-primary:hover{ background:var(--blue-dark); color:#fff; }
+  .btn-outline{ border-color:var(--line); color:var(--ink); background:#fff; }
+  .btn-outline:hover{ border-color:var(--blue); color:var(--blue); }
+  .btn-sm{ padding:9px 16px; font-size:14px; }
 
-  .mark{
-    width: 72px; height: 72px;
-    margin: 0 auto 20px;
-    display: flex; align-items:center; justify-content:center;
+  /* Hero */
+  .hero{ padding:72px 0 64px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; }
+  .kicker{
+    display:inline-block; font-size:13px; font-weight:600; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--blue); margin-bottom:16px;
   }
-
-  .mark img{
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .handle{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--text-dim);
-    letter-spacing: 0.04em;
-    margin-bottom: 14px;
-  }
-
   .hero h1{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 30px;
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
+    font-size:54px; line-height:1.07; letter-spacing:-0.025em;
+    color:var(--ink); font-weight:800; margin-bottom:20px;
+  }
+  .hero p.lead{ font-size:18.5px; color:var(--body); max-width:480px; margin-bottom:32px; }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .hero-img{
+    border-radius:16px; overflow:hidden;
+    box-shadow:0 24px 48px -18px rgba(17,20,24,.35);
+  }
+  .handle{ margin-top:22px; font-size:14px; color:var(--muted); }
+  .handle strong{ color:var(--ink); font-weight:600; }
+
+  /* Sections */
+  section{ padding:72px 0; }
+  section.alt{ background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .sec-head{ margin-bottom:32px; }
+  .sec-head h2{ font-size:32px; letter-spacing:-0.02em; color:var(--ink); font-weight:700; line-height:1.2; }
+  .sec-head p{ color:var(--muted); font-size:16px; margin-top:6px; max-width:560px; }
+
+  /* Featured cards */
+  .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .feature{
+    display:flex; gap:18px; align-items:flex-start;
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; text-decoration:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .feature:hover{ border-color:#C9D6E3; box-shadow:0 10px 24px -14px rgba(17,20,24,.25); }
+  .logo-tile{
+    flex:none; width:52px; height:52px; border-radius:10px;
+    background:var(--blue-soft); display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .logo-tile img{ width:30px; height:30px; object-fit:contain; }
+  .logo-tile.owl img{ width:40px; height:40px; }
+  .feature h3{ font-size:17.5px; color:var(--ink); font-weight:600; line-height:1.35; margin-bottom:6px; }
+  .feature p{ font-size:15px; color:var(--body); }
+  .more{ display:inline-block; margin-top:12px; font-size:14px; font-weight:600; color:var(--blue); }
+  .badge{
+    display:inline-block; font-size:12px; font-weight:600; line-height:1;
+    padding:5px 9px; border-radius:999px; margin-left:8px; vertical-align:2px;
+    background:var(--blue-soft); color:var(--blue-dark); letter-spacing:0; text-transform:none;
+  }
+  .badge.new{ background:#FDECEC; color:#C62828; }
+  code.promo{
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13.5px;
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink);
   }
 
-  .hero p{
-    color: var(--text-dim);
-    font-size: 15px;
-    max-width: 380px;
-    margin: 0 auto;
+  /* Books */
+  .books{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .book{
+    display:grid; grid-template-columns:170px 1fr; gap:26px; align-items:center;
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px;
   }
-
-  .rail{
-    position: relative;
-    padding-left: 22px;
+  .book .cover{
+    display:block; border-radius:6px; overflow:hidden; background:var(--bg-alt);
+    box-shadow:0 14px 28px -12px rgba(17,20,24,.4);
   }
+  .book .cover img{ width:100%; height:auto; }
+  .book .series{ font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .book h3{ font-size:22px; color:var(--ink); line-height:1.25; letter-spacing:-0.01em; margin-bottom:10px; }
+  .book p{ font-size:15px; margin-bottom:18px; }
 
-  .rail::before{
-    content: "";
-    position: absolute;
-    left: 5px; top: 6px; bottom: 6px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--amber), var(--teal));
-    opacity: 0.35;
+  /* Tool list */
+  .tools{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .tool{
+    display:flex; align-items:center; gap:18px; padding:20px 24px;
+    text-decoration:none; border-bottom:1px solid var(--line);
+    transition:background .15s;
   }
+  .tool:last-child{ border-bottom:none; }
+  .tool:hover{ background:var(--bg-alt); }
+  .tool .logo-tile{ width:44px; height:44px; }
+  .tool .logo-tile img{ width:26px; height:26px; }
+  .tool .txt{ flex:1; }
+  .tool h3{ font-size:16.5px; color:var(--ink); font-weight:600; }
+  .tool p{ font-size:14.5px; color:var(--body); }
+  .tool .go{ font-size:14px; font-weight:600; color:var(--blue); white-space:nowrap; }
 
-  section{
-    position: relative;
-    margin-bottom: 40px;
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
+  .panel h2{ font-size:24px; color:var(--ink); letter-spacing:-0.015em; margin-bottom:6px; }
+  .panel .sub{ color:var(--muted); font-size:15px; margin-bottom:20px; }
+  .empty{ border:1px dashed #CBD5E1; border-radius:10px; padding:20px; color:var(--muted); font-size:15px; }
+  .empty strong{ display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .panel .tool{ padding:6px 0; border:none; }
+  .panel .tool:hover{ background:none; }
+
+  /* CTA + footer */
+  .cta{
+    background:var(--blue-dark); color:#fff; border-radius:16px;
+    padding:44px; display:flex; align-items:center; justify-content:space-between; gap:24px;
   }
+  .cta h2{ font-size:28px; letter-spacing:-0.02em; line-height:1.25; }
+  .cta p{ color:#D6E6F5; margin-top:6px; }
+  .cta .btn{ background:#fff; color:var(--blue-dark); flex:none; }
+  .cta .btn:hover{ background:var(--blue-soft); }
+  footer{ background:#0E1116; color:#9AA4B2; padding:48px 0 36px; margin-top:72px; font-size:14px; }
+  .foot{ display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap; }
+  .foot .brand .word{ height:22px; }
+  .foot nav{ display:flex; gap:24px; flex-wrap:wrap; }
+  .foot nav a{ text-decoration:none; color:#C9D1DB; }
+  .foot nav a:hover{ color:#fff; }
+  .fine{ margin-top:32px; padding-top:24px; border-top:1px solid #222832; font-size:13px; line-height:1.6; }
 
-  .node{
-    position: absolute;
-    left: -22px; top: 3px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--dot, var(--amber));
-    box-shadow: 0 0 0 4px rgba(232,163,61,0.12);
+  /* Responsive */
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; gap:36px; }
+    .hero h1{ font-size:42px; }
+    .books, .split, .grid-2{ grid-template-columns:1fr; }
+    .links a:not(.btn){ display:none; }
   }
-
-  section.teal .node{
-    --dot: var(--teal);
-    box-shadow: 0 0 0 4px rgba(63,199,190,0.14);
+  @media (max-width: 560px){
+    .wrap{ padding:0 18px; }
+    header .brand .word{ height:18px; }
+    header .brand .mark{ height:32px; }
+    .links .btn-sm{ padding:8px 12px; font-size:13px; }
+    .hero{ padding:40px 0 48px; }
+    .hero h1{ font-size:36px; }
+    .hero p.lead{ font-size:17px; }
+    section{ padding:52px 0; }
+    .sec-head h2{ font-size:26px; }
+    .book{ grid-template-columns:110px 1fr; gap:18px; padding:20px; }
+    .book h3{ font-size:19px; }
+    .feature{ padding:20px; }
+    .tool{ padding:16px 18px; }
+    .tool .go{ display:none; }
+    .cta{ padding:30px 24px; flex-direction:column; align-items:flex-start; }
+    .cta h2{ font-size:23px; }
   }
-
-  @media (prefers-reduced-motion: no-preference){
-    .node{ animation: pulse 2.6s ease-in-out infinite; }
-  }
-
-  @keyframes pulse{
-    0%, 100%{ transform: scale(1); }
-    50%{ transform: scale(1.25); }
-  }
-
-  .eyebrow{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 14px;
-  }
-
-  a.card{
-    display: block;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    margin-bottom: 10px;
-    text-decoration: none;
-    color: var(--text);
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-  }
-
-  a.card:hover, a.card:focus-visible{
-    background: var(--surface-hover);
-    border-color: #3A4152;
-    transform: translateY(-1px);
-  }
-
-  a.card:focus-visible{
-    outline: 2px solid var(--teal);
-    outline-offset: 2px;
-  }
-
-  .card-top{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-  }
-
-  .card-icon{ font-size: 17px; line-height: 1; }
-
-  .card-title{
-    font-weight: 600;
-    font-size: 15.5px;
-    flex: 1;
-  }
-
-  .tag{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    color: #14171C;
-    background: var(--teal);
-    padding: 3px 7px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-
-  .tag.amber{ background: var(--amber); }
-
-  .card-desc{
-    color: var(--text-dim);
-    font-size: 13.5px;
-    padding-left: 27px;
-  }
-
-  .empty{
-    background: transparent;
-    border: 1px dashed var(--border);
-    border-radius: 14px;
-    padding: 22px 18px;
-    text-align: left;
-  }
-
-  .empty .card-title{
-    color: var(--text-dim);
-    font-weight: 500;
-    font-size: 14.5px;
-  }
-
-  .empty .card-desc{
-    padding-left: 0;
-    margin-top: 4px;
-  }
-
-  footer{
-    text-align: center;
-    margin-top: 8px;
-  }
-
-  a.tiktok{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--text);
-    color: var(--bg);
-    font-weight: 600;
-    font-size: 14.5px;
-    padding: 13px 28px;
-    border-radius: 999px;
-    text-decoration: none;
-    margin-bottom: 20px;
-    transition: transform 0.15s ease;
-  }
-
-  a.tiktok:hover{ transform: translateY(-1px); }
-
-  .sign-off{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-dim);
-    letter-spacing: 0.02em;
+  @media (max-width: 400px){
+    header .brand .word{ display:none; }
   }
 </style>
 </head>
 <body>
 
-<div class="page">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Thomas Tech Connect home">
+      <img class="mark" src="ttc-logo.png" alt="TTC">
+      <img class="word" src="ttc-wordmark.png" alt="Thomas Tech Connect">
+    </a>
+    <nav class="links">
+      <a href="#featured">Featured</a>
+      <a href="#books">Books</a>
+      <a href="#stack">AI Stack</a>
+      <a href="#gear">Gear</a>
+      <a class="btn btn-primary btn-sm" href="https://www.tiktok.com/@thomastech2023" target="_blank" rel="noopener">Follow on TikTok</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
 
   <div class="hero">
-    <div class="mark"><img src="ttc-logo.png" alt="Thomas Tech Connect"></div>
-    <div class="handle">@thomastech2023</div>
-    <h1>AI for the rest of us.</h1>
-    <p>Nobody explained it to me either — so I'm figuring it out, on camera, tool by tool.</p>
-  </div>
-
-  <div class="rail">
-
-    <section>
-      <div class="node"></div>
-      <div class="eyebrow">Featured</div>
-
-      <a class="card" href="https://askyourdocly.com" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">📄</span>
-          <span class="card-title">Docly — Ask Your Documents</span>
-          <span class="tag">Free plan</span>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Thomas Tech Connect</span>
+        <h1>AI for the rest of us.</h1>
+        <p class="lead">Nobody explained it to me either, so I'm figuring it out for you. On camera, one tool at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.tiktok.com/@thomastech2023" target="_blank" rel="noopener">Watch on TikTok</a>
+          <a class="btn btn-outline" href="#stack">See the tools I use</a>
         </div>
-        <div class="card-desc">Upload a document. Ask it questions. Get real answers, cited.</div>
-      </a>
-
-      <a class="card" href="https://amazon.com/dp/B0HL24NKGK" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">📚</span>
-          <span class="card-title">Jet Here — A Team Effort</span>
-          <span class="tag">Live now</span>
-        </div>
-        <div class="card-desc">Children's coloring book (ages 4-8). Sports and sportsmanship stories inspired by real family moments.</div>
-      </a>
-
-      <a class="card" href="https://www.amazon.com/dp/B0HT7VLSDB" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">🏀</span>
-          <span class="card-title">Jet Here — Pass It On</span>
-          <span class="tag amber">New · Book 2</span>
-        </div>
-        <div class="card-desc">Book 2 is here! A basketball picture book about teamwork, sharing and good sportsmanship (ages 4-8).</div>
-      </a>
-
-      <a class="card" href="https://www.tiktok.com/@askdocly" target="_blank" rel="noopener">
-        <div class="card-top">
-          <img class="card-icon" src="docly-owl.png" alt="" style="width:28px;height:28px;object-fit:contain;">
-          <span class="card-title">Follow @askdocly on TikTok</span>
-          <span class="tag">New page</span>
-        </div>
-        <div class="card-desc">I built Docly and forgot to actually tell anyone. Fixing that now — go be an early follower.</div>
-      </a>
-
-      <a class="card" href="https://askyourdocly.com/brand-deals" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">🤝</span>
-          <span class="card-title">Brand Deal Contract Review</span>
-        </div>
-        <div class="card-desc">I read my actual sponsorship contracts on camera — see what's really in the fine print, then get yours reviewed for $9.50.</div>
-      </a>
-
-      <a class="card" href="https://upside.app.link/BYRON39678" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">💸</span>
-          <span class="card-title">Upside — Cash Back on Gas</span>
-          <span class="tag amber">$10 bonus</span>
-        </div>
-        <div class="card-desc">Gas is brutal right now. Use code BYRON39678 for $10 extra cash back on your first purchase.</div>
-      </a>
-    </section>
-
-    <section class="teal">
-      <div class="node"></div>
-      <div class="eyebrow">AI stack — tools I actually use</div>
-
-      <a class="card" href="https://flowshorts.app?atp=thomastechconnect" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">🎬</span>
-          <span class="card-title">FlowShorts</span>
-          <span class="tag amber">My go-to</span>
-        </div>
-        <div class="card-desc">Posts faceless videos on autopilot. Set it up once, it runs daily.</div>
-      </a>
-
-      <a class="card" href="https://hypernatural.ai/?via=byron" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">✨</span>
-          <span class="card-title">Hypernatural</span>
-        </div>
-        <div class="card-desc">Paste a script. Get a fully produced video back in minutes.</div>
-      </a>
-
-      <a class="card" href="https://www.make.com/en/register?pc=thomastechconnect" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">🔗</span>
-          <span class="card-title">Make</span>
-        </div>
-        <div class="card-desc">The glue holding every one of my automations together.</div>
-      </a>
-
-      <a class="card" href="https://opus.pro/?via=byron" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">✂️</span>
-          <span class="card-title">Opus Clip</span>
-        </div>
-        <div class="card-desc">Turns one long video into a week of clips worth posting.</div>
-      </a>
-    </section>
-
-    <section>
-      <div class="node"></div>
-      <div class="eyebrow">Product reviews</div>
-
-      <div class="empty">
-        <div class="card-title">First review dropping soon</div>
-        <div class="card-desc">Check back — this fills in as I shoot them.</div>
+        <div class="handle">Find me at <strong>@thomastech2023</strong></div>
       </div>
-    </section>
-
-    <section class="teal">
-      <div class="node"></div>
-      <div class="eyebrow">Gear I actually use</div>
-
-      <a class="card" href="https://www.amazon.com/dp/B0C146LJ6G/ref=cm_sw_r_as_gl_api_gl_i_FQ7MGDJZX73V0BPGANYZ?linkCode=ml1&tag=byronthomas-20&linkId=2b511a1c77c0c41817806680f7b85e3e&th=1" target="_blank" rel="noopener">
-        <div class="card-top">
-          <span class="card-icon">🎙️</span>
-          <span class="card-title">Wireless Lapel Mic</span>
-        </div>
-        <div class="card-desc">Budget pick. Clips on, just works.</div>
-      </a>
-    </section>
-
+      <div class="hero-img">
+        <img src="ttc-hero.jpg" alt="Thomas Tech Connect logo" width="1200" height="990">
+      </div>
+    </div>
   </div>
 
-  <footer>
-    <a class="tiktok" href="https://www.tiktok.com/@thomastech2023" target="_blank" rel="noopener">▶ Watch on TikTok</a>
-    <div class="sign-off">Thomas Tech Connect · @thomastech2023</div>
-  </footer>
+  <section id="featured" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Featured</h2>
+        <p>What I'm building and using right now.</p>
+      </div>
+      <div class="grid-2">
+        <a class="feature" href="https://askyourdocly.com" target="_blank" rel="noopener">
+          <div class="logo-tile owl"><img src="docly-owl.png" alt=""></div>
+          <div>
+            <h3>Docly: Ask Your Documents <span class="badge">Free plan</span></h3>
+            <p>Upload a document. Ask it questions. Get real answers, with the source cited.</p>
+            <span class="more">Try Docly →</span>
+          </div>
+        </a>
+        <a class="feature" href="https://askyourdocly.com/brand-deals" target="_blank" rel="noopener">
+          <div class="logo-tile owl"><img src="docly-owl.png" alt=""></div>
+          <div>
+            <h3>Brand Deal Contract Review</h3>
+            <p>I read my actual sponsorship contracts on camera. See what's really in the fine print, then get yours reviewed for $9.50.</p>
+            <span class="more">Review a contract →</span>
+          </div>
+        </a>
+        <a class="feature" href="https://www.tiktok.com/@askdocly" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=tiktok.com&amp;sz=64" alt=""></div>
+          <div>
+            <h3>Follow @askdocly on TikTok <span class="badge">New page</span></h3>
+            <p>I built Docly and forgot to actually tell anyone. Fixing that now. Come be an early follower.</p>
+            <span class="more">Follow @askdocly →</span>
+          </div>
+        </a>
+        <a class="feature" href="https://upside.app.link/BYRON39678" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=upside.com&amp;sz=64" alt=""></div>
+          <div>
+            <h3>Upside: Cash Back on Gas <span class="badge">$10 bonus</span></h3>
+            <p>Gas is brutal right now. Use code <code class="promo">BYRON39678</code> for $10 extra cash back on your first purchase.</p>
+            <span class="more">Get the app →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-</div>
+  <section id="books">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The Jet Here book series</h2>
+        <p>Kids' books about sports, teamwork and good sportsmanship, inspired by real family moments.</p>
+      </div>
+      <div class="books">
+        <div class="book">
+          <a class="cover" href="https://www.amazon.com/dp/B0HL24NKGK" target="_blank" rel="noopener">
+            <img src="https://m.media-amazon.com/images/I/715R3GczN7L._SY500_.jpg" alt="Jet Here: A Team Effort book cover" loading="lazy">
+          </a>
+          <div>
+            <div class="series">Book 1</div>
+            <h3>Jet Here: A Team Effort</h3>
+            <p>A sports and sportsmanship coloring book for ages 4 to 8.</p>
+            <a class="btn btn-outline btn-sm" href="https://www.amazon.com/dp/B0HL24NKGK" target="_blank" rel="noopener">Get it on Amazon</a>
+          </div>
+        </div>
+        <div class="book">
+          <a class="cover" href="https://www.amazon.com/dp/B0HT7VLSDB" target="_blank" rel="noopener">
+            <img src="https://m.media-amazon.com/images/I/71MKsJLPsvL._SY500_.jpg" alt="Jet Here: Pass It On book cover" loading="lazy">
+          </a>
+          <div>
+            <div class="series">Book 2 <span class="badge new">New</span></div>
+            <h3>Jet Here: Pass It On</h3>
+            <p>A basketball picture book about teamwork, sharing and good sportsmanship for ages 4 to 8.</p>
+            <a class="btn btn-primary btn-sm" href="https://www.amazon.com/dp/B0HT7VLSDB" target="_blank" rel="noopener">Get it on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>My AI stack</h2>
+        <p>The tools I actually use to run my channels and automations.</p>
+      </div>
+      <div class="tools">
+        <a class="tool" href="https://flowshorts.app?atp=thomastechconnect" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=flowshorts.app&amp;sz=64" alt=""></div>
+          <div class="txt">
+            <h3>FlowShorts <span class="badge">My go-to</span></h3>
+            <p>Posts faceless videos on autopilot. Set it up once and it runs daily.</p>
+          </div>
+          <span class="go">Try it →</span>
+        </a>
+        <a class="tool" href="https://hypernatural.ai/?via=byron" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=hypernatural.ai&amp;sz=64" alt=""></div>
+          <div class="txt">
+            <h3>Hypernatural</h3>
+            <p>Paste a script. Get a fully produced video back in minutes.</p>
+          </div>
+          <span class="go">Try it →</span>
+        </a>
+        <a class="tool" href="https://www.make.com/en/register?pc=thomastechconnect" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=make.com&amp;sz=64" alt=""></div>
+          <div class="txt">
+            <h3>Make</h3>
+            <p>The glue holding every one of my automations together.</p>
+          </div>
+          <span class="go">Try it →</span>
+        </a>
+        <a class="tool" href="https://opus.pro/?via=byron" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=opus.pro&amp;sz=64" alt=""></div>
+          <div class="txt">
+            <h3>Opus Clip</h3>
+            <p>Turns one long video into a week of clips worth posting.</p>
+          </div>
+          <span class="go">Try it →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gear">
+    <div class="wrap split">
+      <div class="panel">
+        <h2>Product reviews</h2>
+        <p class="sub">Honest reviews, filmed as I go.</p>
+        <div class="empty"><strong>First review dropping soon</strong>Check back. This fills in as I shoot them.</div>
+      </div>
+      <div class="panel">
+        <h2>Gear I actually use</h2>
+        <p class="sub">What's on my desk when I film.</p>
+        <a class="tool" href="https://www.amazon.com/dp/B0C146LJ6G/ref=cm_sw_r_as_gl_api_gl_i_FQ7MGDJZX73V0BPGANYZ?linkCode=ml1&amp;tag=byronthomas-20&amp;linkId=2b511a1c77c0c41817806680f7b85e3e&amp;th=1" target="_blank" rel="noopener">
+          <div class="logo-tile"><img src="https://www.google.com/s2/favicons?domain=amazon.com&amp;sz=64" alt=""></div>
+          <div class="txt">
+            <h3>Wireless Lapel Mic</h3>
+            <p>Budget pick. Clips on, just works.</p>
+          </div>
+          <span class="go">See it →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>New AI tools, tested on camera.</h2>
+        <p>Follow along on TikTok at @thomastech2023.</p>
+      </div>
+      <a class="btn" href="https://www.tiktok.com/@thomastech2023" target="_blank" rel="noopener">Watch on TikTok</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top">
+        <img class="mark" src="ttc-logo.png" alt="TTC">
+        <img class="word" src="ttc-wordmark-white.png" alt="Thomas Tech Connect">
+      </a>
+      <nav>
+        <a href="#featured">Featured</a>
+        <a href="#books">Books</a>
+        <a href="#stack">AI Stack</a>
+        <a href="#gear">Gear</a>
+        <a href="https://www.tiktok.com/@thomastech2023" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="fine">
+      Some links on this page are affiliate links, so I may earn a small commission at no extra cost to you.<br>
+      © 2026 Thomas Tech Connect
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
